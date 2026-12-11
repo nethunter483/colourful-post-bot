@@ -139,7 +139,7 @@ async def start_post(update: Update, context: ContextTypes.DEFAULT_TYPE) -> int:
 
     await update.message.reply_text(
         "📹 <b>Send all videos</b>\n\n"
-        "Saare videos ek-ek karke ya ek sath bhej do.\n"
+        "Saare videos ek-ek karke ya ek sath bhej do (bot chupchap sab save karta rahega).\n"
         "Jab sab videos bhej do, tab /done likho.\n"
         "(Cancel karne ke liye /cancel)",
         parse_mode="HTML",
@@ -171,19 +171,6 @@ async def receive_video(update: Update, context: ContextTypes.DEFAULT_TYPE) -> i
             "caption_entities": list(msg.caption_entities) if msg.caption_entities else None,
         }
     )
-
-    if msg.media_group_id:
-        if context.user_data.get("last_media_group_id") != msg.media_group_id:
-            context.user_data["last_media_group_id"] = msg.media_group_id
-            await msg.reply_text(
-                "📥 Album videos receive ho rahe hain...\n"
-                "Sab videos send hone ke baad /done likho."
-            )
-    else:
-        await msg.reply_text(
-            f"✅ Video #{len(videos)} add ho gaya!\n"
-            "Aur videos bhejo ya complete hone par /done likho."
-        )
     return WAITING_VIDEOS
 
 

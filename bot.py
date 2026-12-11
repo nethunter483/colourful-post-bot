@@ -371,11 +371,10 @@ async def send_final_post(update: Update, context: ContextTypes.DEFAULT_TYPE) ->
 
     for idx, item in enumerate(videos):
         is_last = idx == len(videos) - 1
-        markup = reply_markup if is_last else None
 
         send_kwargs: dict = {
             "chat_id": chat_id,
-            "reply_markup": markup,
+            "reply_markup": reply_markup,
         }
         if item.get("caption"):
             send_kwargs["caption"] = item["caption"]
